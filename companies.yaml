@@ -1,0 +1,44 @@
+# Boards to poll. One entry per company.
+#
+#   ats:   greenhouse | lever | ashby
+#   slug:  the company's board identifier (NOT its domain)
+#   name:  whatever you want to see in the digest
+#
+# The slug is the last path segment of the company's public careers board:
+#   https://boards.greenhouse.io/<slug>        -> ats: greenhouse
+#   https://jobs.lever.co/<slug>               -> ats: lever
+#   https://jobs.ashbyhq.com/<slug>            -> ats: ashby
+#
+# THESE ARE EXAMPLES — verify each one before you trust the output. Companies
+# migrate between ATS vendors and slugs go dead. Check a slug in your browser:
+#   https://boards-api.greenhouse.io/v1/boards/<slug>/jobs?content=true
+#   https://api.lever.co/v0/postings/<slug>?mode=json
+#   https://api.ashbyhq.com/posting-api/job-board/<slug>?includeCompensation=true
+#
+# A dead slug is not fatal: fetch_board prints the HTTP status and returns [],
+# so one bad entry never takes down the run. Watch the per-board job counts on
+# stdout — a board reporting 0 jobs every day is a slug that needs fixing.
+#
+# Start with 10-15 companies you would actually join. A list of 200 is mostly
+# noise and makes the prefilter counts impossible to reason about.
+
+companies:
+  # Strongest alignment: early-career, full-stack, backend, API or data work
+  - {ats: ashby, slug: aiprise, name: AiPrise}
+  - {ats: ashby, slug: secfix, name: Secfix}
+  - {ats: ashby, slug: mindbody, name: Mindbody}
+  - {ats: ashby, slug: handshake, name: Handshake}
+  - {ats: ashby, slug: lgads, name: LG Ad Solutions}
+  - {ats: lever, slug: wayground, name: Wayground}
+  - {ats: lever, slug: drivetrain, name: Drivetrain}
+  - {ats: lever, slug: merklescience, name: Merkle Science}
+  - {ats: ashby, slug: bolna, name: Bolna AI}
+  - {ats: ashby, slug: parspec, name: Parspec}
+
+  # Additional relevant engineering/product companies; check seniority carefully
+  - {ats: ashby, slug: netgear, name: NETGEAR}
+  - {ats: ashby, slug: tekion, name: Tekion}
+  - {ats: ashby, slug: sarvam, name: Sarvam}
+  - {ats: lever, slug: acceldata, name: Acceldata}
+  - {ats: lever, slug: 100ms, name: 100ms}
+
